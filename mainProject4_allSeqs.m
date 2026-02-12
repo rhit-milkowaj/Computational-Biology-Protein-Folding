@@ -1,0 +1,35 @@
+%% BMTH413 Project 4 - Main Plot for All
+close all;
+
+seqs = {'PHPHPPPHHHHPPHPPPPPPPHHPHPHHPPPHPHHPHPPH';
+    'HPHHPPHHHHPHHHPPHHPPHPHHHPHPHHPPHHPPPHPPPPPPPPHH';
+    'HHHHPHHPHHHHHPPHPPHHPPHPPPPPPHPPHPPPHPPHHPPHHHPH';
+    'PHPHHPHHHHHHPPHPHPPHPHHPHPHPPPHPPHHPPHHPPHPHPPHP';
+    'PHPHHPPHPHHHPPHHPHHPPPHHHHHPPHPHHPHPHPPPPHPPHPHP';
+    'PPHPPPHPHHHHPPHHHHPHHPHHHPPHPHPHPPHPPPPPPHHPHHPH';
+    'HHHPPPHHPHPHHPHHPHHPHPPPPPPPHPHPPHPPPHPPHHHHHHPH';
+    'PHPPPPHPHHHPHPHHHHPHHPHHPPPHPHPPPHHHPPHHPPHHPPPH';
+    'PHHPHHHPHHHHPPHHHPPPPPPHPHHPPHHPHPPPPHHPHPHPHHPPP';
+    'PHPHPPPPHPHPHPPHPHHHHHHPPHHHPHPPHPHHPPHPHHHPPPPH';
+    'PHHPPPPPPHHPPPHHHPHPPHPHHPP';
+    'HPPHPPHHPPHHHHHHHPPHH'};
+
+xStart = 0;
+option = 1;
+numPairs=[];
+
+for k = 1:numel(seqs)
+    string = seqs{k};
+
+    [b,z,x,y,BPrime,B2Prime,blockTagPrime,blockTag2Prime] = buildBlocks(string, option);
+
+    if BPrime(1) == 1
+        yStart = 0;   % black -> start on face
+    else
+        yStart = 1;   % white -> start above face
+    end
+    
+    [~,~,numPairs(k)] = plot_Seq(BPrime, B2Prime, blockTagPrime, blockTag2Prime, xStart, yStart);
+end
+
+mean(numPairs)
